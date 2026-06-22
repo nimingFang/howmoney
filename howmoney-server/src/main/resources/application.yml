@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: howmoney-server
+  
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/howmoney?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: fang      
+    password: fang123 
+
+mybatis-plus:
+  configuration:
+    # 开启下划线转驼峰命名（如 create_time 自动映射到 java 的 createTime）
+    map-underscore-to-camel-case: true
+    # 控制台打印 SQL 日志，方便开发时调试查看
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # 配置逻辑删除全局属性（1代表已删除，0代表未删除）
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
